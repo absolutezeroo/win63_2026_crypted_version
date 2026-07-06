@@ -1,0 +1,166 @@
+package com.sulake.habbo.roomevents.wired_setup.selectors
+{
+   import com.sulake.core.window.components._SafeCls_2013;
+   import com.sulake.habbo.communication.messages.incoming.userdefinedroomevents._SafeCls_2448;
+   import com.sulake.habbo.room.IRoomAreaSelectionManager;
+   import com.sulake.habbo.roomevents.HabboUserDefinedRoomEvents;
+   import com.sulake.habbo.roomevents.wired_setup.DefaultElement;
+   import com.sulake.habbo.roomevents.wired_setup.uibuilder.PresetManager;
+   import com.sulake.habbo.roomevents.wired_setup.uibuilder.WiredUIBuilder;
+   import com.sulake.habbo.roomevents.wired_setup.uibuilder.params.TextParam;
+   import com.sulake.habbo.roomevents.wired_setup.uibuilder.presets.ButtonPreset;
+   import com.sulake.habbo.roomevents.wired_setup.uibuilder.presets.ButtonRowPreset;
+   import com.sulake.habbo.roomevents.wired_setup.uibuilder.presets.SectionPreset;
+   import com.sulake.habbo.roomevents.wired_setup.uibuilder.presets.TextPreset;
+   import com.sulake.habbo.roomevents.wired_setup.uibuilder.styles.WiredStyle;
+   
+   public class InArea extends DefaultSelectorType
+   {
+      
+      private var _SafeStr_5591:IRoomAreaSelectionManager;
+      
+      private var _SafeStr_6295:int;
+      
+      private var _SafeStr_6455:int;
+      
+      private var _width:int;
+      
+      private var _SafeStr_4970:int;
+      
+      private var _SafeStr_5364:Boolean = false;
+      
+      private var _SafeStr_7993:ButtonPreset;
+      
+      private var _SafeStr_8582:ButtonPreset;
+      
+      private var _SafeStr_7105:_SafeCls_2013;
+      
+      private var _SafeStr_8734:_SafeCls_2013;
+      
+      public function InArea()
+      {
+         super();
+      }
+      
+      private static function enableButton(param1:_SafeCls_2013, param2:Boolean) : void
+      {
+         if(param1 == null)
+         {
+            return;
+         }
+         if(param2)
+         {
+            param1.enable();
+         }
+         else
+         {
+            param1.disable();
+         }
+      }
+      
+      override public function onInit(param1:HabboUserDefinedRoomEvents) : void
+      {
+         super.onInit(param1);
+         _SafeStr_5591 = param1.roomEngine.areaSelectionManager;
+      }
+      
+      override public function onEditStart(param1:_SafeCls_2448) : void
+      {
+         if(!_SafeStr_5364)
+         {
+            _SafeStr_5364 = _SafeStr_5591.activate(onAreaSelected,"highlight_brighten");
+         }
+         _SafeStr_6295 = param1.intParams[0];
+         _SafeStr_6455 = param1.intParams[1];
+         _width = param1.intParams[2];
+         _SafeStr_4970 = param1.intParams[3];
+         if(_SafeStr_5364)
+         {
+            _SafeStr_5591.setHighlight(_SafeStr_6295,_SafeStr_6455,_width,_SafeStr_4970);
+            enableButton(_SafeStr_7105,true);
+            enableButton(_SafeStr_8734,true);
+         }
+         else
+         {
+            enableButton(_SafeStr_7105,false);
+            enableButton(_SafeStr_8734,false);
+         }
+      }
+      
+      override public function onEditEnd() : void
+      {
+         super.onEditEnd();
+         if(_SafeStr_5364)
+         {
+            _SafeStr_5591.deactivate();
+            _SafeStr_5364 = false;
+         }
+      }
+      
+      override public function readIntParamsFromForm() : Array
+      {
+         var _loc1_:Array = [];
+         _loc1_.push(_SafeStr_6295);
+         _loc1_.push(_SafeStr_6455);
+         _loc1_.push(_width);
+         _loc1_.push(_SafeStr_4970);
+         return _loc1_;
+      }
+      
+      override public function get inputMode() : int
+      {
+         return DefaultElement.INPUTS_TYPE_UI_BUILDER;
+      }
+      
+      override public function buildInputs(param1:PresetManager, param2:WiredStyle, param3:WiredUIBuilder) : void
+      {
+         var _loc5_:TextParam = new TextParam(1);
+         _loc5_.textColor = param2.softTextColor;
+         var _loc4_:TextPreset = param1.createText(l("area_selection.info"),_loc5_);
+         _SafeStr_7993 = param1.createButton(l("area_selection.select"),onSelect);
+         _SafeStr_8582 = param1.createButton(l("area_selection.clear"),onClear);
+         var _loc7_:ButtonRowPreset = param1.createButtonRow([_SafeStr_7993,_SafeStr_8582]);
+         var _loc6_:SectionPreset = param1.createSection(l("area_selection"),param1.createSimpleListView(true,[_loc4_,_loc7_]));
+         param3.addElements(_loc6_);
+         _SafeStr_7105 = _SafeStr_7993.window as _SafeCls_2013;
+         _SafeStr_8734 = _SafeStr_8582.window as _SafeCls_2013;
+      }
+      
+      private function onSelect() : void
+      {
+         enableButton(_SafeStr_7105,false);
+         _SafeStr_5591.startSelecting();
+      }
+      
+      private function onClear() : void
+      {
+         _SafeStr_5591.clearHighlight();
+      }
+      
+      private function onAreaSelected(param1:int, param2:int, param3:int, param4:int) : void
+      {
+         enableButton(_SafeStr_7105,true);
+         _SafeStr_6295 = param1;
+         _SafeStr_6455 = param2;
+         _width = param3;
+         _SafeStr_4970 = param4;
+      }
+   }
+}
+
+
+/** 
+ * WARNING: The original code has obfuscated identifiers.
+ * List of replacements follows:
+ * @identifier _SafeCls_2013 = "_-RA"
+ * @identifier _SafeCls_2448 = "_-Y2Z"
+ * @identifier _SafeStr_4970 = "_-12n"
+ * @identifier _SafeStr_5364 = "_-U1U"
+ * @identifier _SafeStr_5591 = "_-I1i"
+ * @identifier _SafeStr_6295 = "_-I5"
+ * @identifier _SafeStr_6455 = "_-62F"
+ * @identifier _SafeStr_7105 = "_-Op"
+ * @identifier _SafeStr_7993 = "_-E13"
+ * @identifier _SafeStr_8582 = "_-41s"
+ * @identifier _SafeStr_8734 = "_-q1e"
+ */

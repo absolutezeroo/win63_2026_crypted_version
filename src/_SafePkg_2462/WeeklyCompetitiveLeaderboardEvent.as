@@ -1,0 +1,28 @@
+package _SafePkg_2462
+{
+   import _SafePkg_4040.Game2WeeklyLeaderboardParser;
+   import com.sulake.core.communication.messages.MessageEvent;
+   
+   public class WeeklyCompetitiveLeaderboardEvent extends MessageEvent
+   {
+      
+      public function WeeklyCompetitiveLeaderboardEvent(param1:Function)
+      {
+         super(param1,Game2WeeklyLeaderboardParser);
+      }
+      
+      public function getParser() : Game2WeeklyLeaderboardParser
+      {
+         return this._SafeStr_4545 as Game2WeeklyLeaderboardParser;
+      }
+   }
+}
+
+
+/** 
+ * WARNING: The original code has obfuscated identifiers.
+ * List of replacements follows:
+ * @identifier _SafePkg_2462 = "_-SR"
+ * @identifier _SafePkg_4040 = "_-U1m"
+ * @identifier _SafeStr_4545 = "_-F2O"
+ */
